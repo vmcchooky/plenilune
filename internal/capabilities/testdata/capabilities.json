@@ -104,7 +104,7 @@
   "domains": [
     {
       "id": "acl",
-      "description": "Cisco IOS named extended IPv4 ACL",
+      "description": "Cisco IOS IPv4 ACL (named extended with object-groups, and standard)",
       "parser_version": "cisco-acl/v0.4",
       "engine_version": "acl-exact/v0.4"
     },
@@ -113,6 +113,12 @@
       "description": "Cisco IOS IPv4 prefix-list",
       "parser_version": "cisco-prefix-list/v0.2",
       "engine_version": "prefix-list-exact/v0.2"
+    },
+    {
+      "id": "acl6",
+      "description": "Cisco IOS named IPv6 ACL (comparison and witnesses)",
+      "parser_version": "cisco-acl6/v0.1",
+      "engine_version": "acl6-exact/v0.1"
     }
   ],
   "limits": {
@@ -261,6 +267,14 @@
     "PARSE_EMPTY_ACL",
     "PARSE_ENCODING",
     "PARSE_FAILED",
+    "PARSE_GROUP_CYCLE",
+    "PARSE_GROUP_DUPLICATE",
+    "PARSE_GROUP_EMPTY",
+    "PARSE_GROUP_HEADER",
+    "PARSE_GROUP_LIMIT",
+    "PARSE_GROUP_MEMBER",
+    "PARSE_GROUP_PROTOCOL",
+    "PARSE_GROUP_UNDEFINED",
     "PARSE_HEADER",
     "PARSE_INVALID_IP",
     "PARSE_INVALID_PORT",
@@ -268,7 +282,9 @@
     "PARSE_LIMIT",
     "PARSE_MULTIPLE_ACLS",
     "PARSE_NOT_FOUND",
+    "PARSE_PORT_NOT_ALLOWED",
     "PARSE_SEQUENCE_ORDER",
+    "PARSE_UNSUPPORTED",
     "POLICY_INPUT_INVALID",
     "POLICY_INVALID",
     "POLICY_NOT_ACCEPTED",

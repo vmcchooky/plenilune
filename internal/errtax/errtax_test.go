@@ -45,7 +45,10 @@ func TestLookupSpotChecks(t *testing.T) {
 		{"SERVER_BUSY", StageRequest, true, ""},
 		{"JSON_INVALID", StageRequest, false, ""},
 		{"PARSE_FAILED", StageParse, false, ""},
+		{"PARSE_GROUP_UNDEFINED", StageParse, false, ""},
 		{"PARSE_INVALID_TOKEN", StageParse, false, ""},
+		{"PARSE_PORT_NOT_ALLOWED", StageParse, false, ""},
+		{"PARSE_UNSUPPORTED", StageParse, false, ""},
 		{"REQUEST_SCHEMA", StageValidate, false, "schema"},
 		{"OPTIONS_INVALID", StageValidate, false, "options"},
 		{"CHAT_QUESTION_TOO_LONG", StageValidate, false, "question"},
@@ -87,6 +90,11 @@ func TestFromErrorExtractsTypedErrors(t *testing.T) {
 			name: "acl parser detail with line",
 			err:  &ciscoacl.Error{Code: "PARSE_INVALID_TOKEN", Line: 7, Message: "bad token"},
 			want: Envelope{Code: "PARSE_INVALID_TOKEN", Stage: StageParse, Message: "bad token", Line: 7},
+		},
+		{
+			name: "acl group parser detail with line",
+			err:  &ciscoacl.Error{Code: "PARSE_GROUP_UNDEFINED", Line: 6, Message: "undefined network object-group"},
+			want: Envelope{Code: "PARSE_GROUP_UNDEFINED", Stage: StageParse, Message: "undefined network object-group", Line: 6},
 		},
 		{
 			name: "workflow comparison error with side and line",

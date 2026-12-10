@@ -26,12 +26,14 @@ import (
 	"plenilune/internal/bundle"
 	"plenilune/internal/chat"
 	"plenilune/internal/ciscoacl"
+	"plenilune/internal/ciscoacl6"
 	"plenilune/internal/evidence"
 	"plenilune/internal/packetset"
 	"plenilune/internal/prefixlist"
 	"plenilune/internal/repair"
 	"plenilune/internal/signature"
 	"plenilune/internal/verify"
+	"plenilune/internal/verify6"
 )
 
 // Schema is the capabilities document's own schema id.
@@ -122,6 +124,14 @@ var ErrorCodes = []string{
 	"PARSE_EMPTY_ACL",
 	"PARSE_ENCODING",
 	"PARSE_FAILED",
+	"PARSE_GROUP_CYCLE",
+	"PARSE_GROUP_DUPLICATE",
+	"PARSE_GROUP_EMPTY",
+	"PARSE_GROUP_HEADER",
+	"PARSE_GROUP_LIMIT",
+	"PARSE_GROUP_MEMBER",
+	"PARSE_GROUP_PROTOCOL",
+	"PARSE_GROUP_UNDEFINED",
 	"PARSE_HEADER",
 	"PARSE_INVALID_IP",
 	"PARSE_INVALID_PORT",
@@ -129,7 +139,9 @@ var ErrorCodes = []string{
 	"PARSE_LIMIT",
 	"PARSE_MULTIPLE_ACLS",
 	"PARSE_NOT_FOUND",
+	"PARSE_PORT_NOT_ALLOWED",
 	"PARSE_SEQUENCE_ORDER",
+	"PARSE_UNSUPPORTED",
 	"POLICY_INPUT_INVALID",
 	"POLICY_INVALID",
 	"POLICY_NOT_ACCEPTED",
@@ -268,8 +280,9 @@ func BuildWithTool(version, commit string) Document {
 			{ID: "plenilune.trace", Current: evidence.TraceSchema, Supported: []string{evidence.TraceSchema}},
 		},
 		Domains: []Domain{
-			{ID: "acl", Description: "Cisco IOS named extended IPv4 ACL", ParserVersion: ciscoacl.ParserVersion, EngineVersion: verify.EngineVersion},
+			{ID: "acl", Description: "Cisco IOS IPv4 ACL (named extended with object-groups, and standard)", ParserVersion: ciscoacl.ParserVersion, EngineVersion: verify.EngineVersion},
 			{ID: "prefix-list", Description: "Cisco IOS IPv4 prefix-list", ParserVersion: prefixlist.ParserVersion, EngineVersion: prefixlist.EngineVersion},
+			{ID: "acl6", Description: "Cisco IOS named IPv6 ACL (comparison and witnesses)", ParserVersion: ciscoacl6.ParserVersion, EngineVersion: verify6.EngineVersion},
 		},
 		Limits: Limits{
 			ACL: ACLLimits{

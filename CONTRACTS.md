@@ -166,6 +166,14 @@ trong cùng một thay đổi.
 | PARSE_EMPTY_ACL | parse | false | line |
 | PARSE_ENCODING | parse | false | line |
 | PARSE_FAILED | parse | false | side, line khi có |
+| PARSE_GROUP_CYCLE | parse | false | line |
+| PARSE_GROUP_DUPLICATE | parse | false | line |
+| PARSE_GROUP_EMPTY | parse | false | line |
+| PARSE_GROUP_HEADER | parse | false | line |
+| PARSE_GROUP_LIMIT | parse | false | line |
+| PARSE_GROUP_MEMBER | parse | false | line |
+| PARSE_GROUP_PROTOCOL | parse | false | line |
+| PARSE_GROUP_UNDEFINED | parse | false | line |
 | PARSE_HEADER | parse | false | line |
 | PARSE_INVALID_IP | parse | false | line |
 | PARSE_INVALID_PORT | parse | false | line |
@@ -173,7 +181,9 @@ trong cùng một thay đổi.
 | PARSE_LIMIT | parse | false | line |
 | PARSE_MULTIPLE_ACLS | parse | false | line |
 | PARSE_NOT_FOUND | parse | false | line |
+| PARSE_PORT_NOT_ALLOWED | parse | false | line |
 | PARSE_SEQUENCE_ORDER | parse | false | line |
+| PARSE_UNSUPPORTED | parse | false | line |
 | ROUTE_INVALID | parse | false | line |
 | AUDIT_INPUT_INVALID | validate | false | |
 | BUNDLE_FILE_MISSING | validate | false | field: role |

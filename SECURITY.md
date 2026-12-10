@@ -1,6 +1,6 @@
 # Security policy
 
-Status: **active for the prepared public repository** (31 October 2026).
+Status: **active for the prepared public repository** (10 December 2026).
 Plenilune is licensed under the Apache License, Version 2.0 (Apache-2.0); see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 The curated public snapshot is described in
 [docs/public-catalog.md](docs/public-catalog.md). Remote push, deployment and
@@ -160,10 +160,17 @@ service, model, marks or outputs, and Plenilune is not endorsed by Meta.
   approvals, identity or authorization.
 - No guarantee that the parser covers every vendor syntax; unsupported syntax is
   reported, not guessed.
-- No security audit, penetration test, fuzzing campaign or screen-reader
-  qualification has been completed.
-- Live UI with Meta, real-device qualification and model-quality evaluation
-  remain open; a successful mocked provider test is not live evidence.
+- No security audit, penetration test, long-running fuzzing campaign or full
+  screen-reader qualification has been completed (`scripts/fuzz.sh` runs
+  9 native Go fuzz targets in CI/locally; a scoped NVDA pass covering 5
+  screens and the verdict inbox is recorded in
+  [docs/qualification-p3a.md](docs/qualification-p3a.md)).
+- Qualification is PARTIAL ([docs/qualification-p3a.md](docs/qualification-p3a.md)):
+  live UI with Meta is evidenced for engine/compare, repair, replay and
+  inbox flows, while AI-proposed conditions failed in 3 of 3 recorded runs
+  (0/3 usable), and physical-device qualification and model-quality
+  evaluation remain open; a successful mocked provider test is not live
+  evidence.
 - The supported release line is the latest 1.x release (see "Supported
   versions" above and `RELEASING.md`); pre-release snapshots are not
   supported.

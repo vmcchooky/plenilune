@@ -9,7 +9,7 @@ lập; adapter JSON có phiên bản (subprocess + JSON, kèm client mẫu ở
 `examples/moonstorm-client/`) là ranh giới tích hợp MoonStorm. Không kết nối
 tới thiết bị.
 
-Trạng thái (05/11/2026): phiên bản 1.0.0. Intake cấu hình, artifact phân tích
+Trạng thái (10/12/2026): phiên bản 1.0.0. Intake cấu hình, artifact phân tích
 trung lập miền, so sánh chính xác ACL và IPv4 prefix-list, change class, sửa
 ACL trong bộ nhớ, replay offline, giao diện review cục bộ, adapter Contributor
 và guard bind receipt đã được triển khai và kiểm tra. Breadth của Phase 3 đã
@@ -60,7 +60,6 @@ duyệt hình ảnh còn mở; chữ ký duyệt hình ảnh của chủ dự á
   nào được encode và phần nào không.
 - Cho phép thử gói lân cận trên before/after/candidate; probe chỉ giải thích một
   điểm, không phải proof.
-- Parse một tập con được mô tả của một named extended IPv4 ACL.
 - So sánh hai ACL trên toàn bộ không gian gói tin trong mô hình và phát witness
   khi hành vi khác nhau; tìm kiếm inconclusive/unsupported không bao giờ thành
   `EQUIVALENT` hoặc `HOLDS`.

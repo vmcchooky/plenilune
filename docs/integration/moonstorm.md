@@ -63,8 +63,9 @@ v1|v2, analysis v1|v2|v3): job mới luôn ghi theo `current`; artifact cũ
 trong kho vẫn xác minh được bằng đường replay của chính version đó.
 
 Engine/parser version được pin qua `domains` của document (hiện tại:
-acl — parser `cisco-acl/v0.2`, engine `acl-exact/v0.4`; prefix-list —
-parser `cisco-prefix-list/v0.2`, engine `prefix-list-exact/v0.2`) và
+acl — parser `cisco-acl/v0.4`, engine `acl-exact/v0.4`; prefix-list —
+parser `cisco-prefix-list/v0.2`, engine `prefix-list-exact/v0.2`;
+acl6 — parser `cisco-acl6/v0.1`, engine `acl6-exact/v0.1`) và
 được đối chiếu với `versions` ghi trong từng artifact. Các version này
 nằm trong content projection của artifact (mục 7) nên đổi engine là
 đổi content identity — kết quả của hai engine không bao giờ trùng khóa.
@@ -288,7 +289,7 @@ Phân tích phía MoonStorm chạy theo sự kiện, không theo lịch quét:
 
 Mọi lỗi qua biên mang envelope của taxonomy P2-3: `code`, `stage`
 (`request|parse|validate|engine|budget|replay|provider`), `field`
-khi áp dụng, `retryable`, và `line`/`side` khi biết. Bảng đầy đủ 75
+khi áp dụng, `retryable`, và `line`/`side` khi biết. Bảng đầy đủ 85
 code nằm ở CONTRACTS §4 và bằng đúng `error_codes` trong capabilities;
 MoonStorm map theo code/stage, **không parse message text**. Chính
 sách theo stage:

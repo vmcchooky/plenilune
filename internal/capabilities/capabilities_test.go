@@ -17,12 +17,14 @@ import (
 	"plenilune/internal/bundle"
 	"plenilune/internal/chat"
 	"plenilune/internal/ciscoacl"
+	"plenilune/internal/ciscoacl6"
 	"plenilune/internal/evidence"
 	"plenilune/internal/packetset"
 	"plenilune/internal/prefixlist"
 	"plenilune/internal/repair"
 	"plenilune/internal/signature"
 	"plenilune/internal/verify"
+	"plenilune/internal/verify6"
 )
 
 var update = flag.Bool("update", false, "rewrite the snapshot golden file")
@@ -134,7 +136,9 @@ func TestLimitsAndOptionsMatchCodeDefaults(t *testing.T) {
 			t.Fatalf("option %s default = %d, want %d (analysis.DefaultOptions)", name, opts[name], want)
 		}
 	}
+	seenDomains := map[string]bool{}
 	for _, d := range doc.Domains {
+		seenDomains[d.ID] = true
 		switch d.ID {
 		case "acl":
 			if d.ParserVersion != ciscoacl.ParserVersion || d.EngineVersion != verify.EngineVersion {
@@ -144,9 +148,16 @@ func TestLimitsAndOptionsMatchCodeDefaults(t *testing.T) {
 			if d.ParserVersion != prefixlist.ParserVersion || d.EngineVersion != prefixlist.EngineVersion {
 				t.Fatal("prefix-list domain versions drifted")
 			}
+		case "acl6":
+			if d.ParserVersion != ciscoacl6.ParserVersion || d.EngineVersion != verify6.EngineVersion {
+				t.Fatal("acl6 domain versions drifted")
+			}
 		default:
 			t.Fatalf("unknown domain %q", d.ID)
 		}
+	}
+	if len(seenDomains) != 3 {
+		t.Fatalf("expected 3 domains (acl, prefix-list, acl6), got %d", len(seenDomains))
 	}
 }
 

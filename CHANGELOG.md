@@ -10,71 +10,73 @@ document, not by this file.
 
 ## [Unreleased]
 
-Changes merged after the 1.0.0 entry below was written; they ship
-with the next release.
-
-### Added
-
-- Phase 3 breadth domains, merged 2026-11-03 (PR #54, #56, #58, #63)
-  but missing from the 1.0.0 entry: standard IPv4 ACLs (P3-5),
-  object-groups for named extended ACLs — IR-level union, no textual
-  expansion (P3-6), IPv6 ACL comparison in the analysis flow with a
-  parallel 128-bit engine (P3-7; no obligations, change classes or
-  repair for IPv6 in this version), and the CIS obligation library
-  shipped as data in `examples/cis/` (P3-8).
-- Runnable before/after examples for the standard-ACL, object-group
-  and IPv6 domains under `examples/` (N3 sweep), pinned by test.
-- Stale-decision invalidation in the web UI (P3-4): a recorded human
-  decision turns `stale` when its inputs, conditions, scope or
-  candidate change, and a stale decision cannot ground acceptance.
-- A Z3 differential oracle in CI (P3-3): an independent SMT check of
-  ACL verdicts and witnesses on a generated synthetic corpus; it is a
-  development gate, not a runtime feature.
-
-### Changed
-
-- License: the project was relicensed from GPL-3.0-only to
-  **Apache-2.0** on 2026-11-04 by owner decision (PR #69;
-  `docs/plan/DISPOSITION-2026-11-04-license.md`). Copies received
-  under GPL-3.0-only keep those terms.
-
-## [1.0.0] — 2026-11-03
+## [1.0.0] — 2026-12-10
 
 First official release.
 
 ### Added
 
-- Semantic diff and intent verification for Cisco IOS named extended
-  IPv4 ACLs and IPv4 prefix-lists, computed exactly over a five-field
-  packet algebra (engines `acl-exact/v0.4`, `prefix-list-exact/v0.2`):
-  verdicts EQUIVALENT / DIFFERENT / INCONCLUSIVE with witnesses and
-  per-rule-pair change classes. Budget exhaustion never upgrades to a
-  verdict; budget-stopped results are recorded as partial
-  INCONCLUSIVE with the decided prefix preserved.
+- Semantic diff and intent verification for Cisco IOS IPv4 ACLs and IPv4
+  prefix-lists:
+  - Named extended IPv4 ACLs (`acl-exact/v0.4`, parser `cisco-acl/v0.4`),
+    including `object-group network` and `object-group service`
+    (`tcp`/`udp`/`tcp-udp`) references represented as IR-level member
+    unions without combinatorial textual expansion.
+  - Standard IPv4 ACLs (`ip access-list standard NAME` and numbered
+    `1-99`/`1300-1999`, modeled with effective exact-host-then-sequence
+    ordering).
+  - IPv4 `ip prefix-list` comparison (`prefix-list-exact/v0.2`, parser
+    `cisco-prefix-list/v0.2`).
+  - Verdicts `EQUIVALENT` / `DIFFERENT` / `INCONCLUSIVE` with
+    independently re-evaluated witnesses and per-rule-pair change
+    classes; budget exhaustion never upgrades to a verdict and records
+    partial `INCONCLUSIVE` with the decided prefix preserved.
+- IPv6 ACL comparison (`acl6-exact/v0.1`, parser `cisco-acl6/v0.1`) in
+  the analysis flow using a parallel 128-bit engine with ICMPv6 ND
+  implicit-tail semantics.
 - Obligations (`must_permit`, `must_deny`, `must_remain`) evaluated
   independently of the global verdict, each with its own outcome and
-  witness.
+  witness, plus the CIS obligation library shipped as
+  `plenilune.obligations/v1` data in `examples/cis/` (no CIS benchmark
+  text redistributed).
 - Verified in-memory repair with exact collateral checking, and a
-  capped enumeration surface for external repair proposals.
-- Exact ACL audit (shadowing and redundancy from cumulative effective
-  regions; audit never deletes anything).
-- Evidence artifacts with dual digests — `content_sha256` for
-  semantic identity, `sha256` for the exact sealed artifact — and
-  replay as the only verification primitive (evidence schema v2,
-  analysis schema v3).
+  capped deterministic repair enumeration surface (`repair-enumerate`,
+  `plenilune.repair-enumeration/v1`).
+- Exact single-ACL audit (`audit` / `audit-replay`, `plenilune.audit/v1`)
+  for unreachable and redundant rules from cumulative effective regions,
+  plus heuristic generalization/correlation relations.
+- Evidence artifacts with dual digests — `content_sha256` for semantic
+  identity, `sha256` for the exact sealed artifact — and replay as the
+  only verification primitive (evidence schema `v2`, analysis schema `v3`).
 - A capabilities gating document (`plenilune.capabilities/v1`), a
   75-code error taxonomy across 7 stages with explicit retryability,
   review bundles (`plenilune.bundle/v1`), and Ed25519 detached
-  signatures binding both digests of a sealed artifact.
+  signatures binding both digests of a sealed artifact
+  (`plenilune.signature/v1`).
 - Verdict inbox in the local server: watches on named objects with
-  verdict-change, any-different and obligation-failure triggers.
+  `verdict_changed`, `any_different`, and `obligation_failed` triggers.
 - Offline local web UI: a verdict-first quick flow, the full review
-  flow, and an interrogation chat. The AI session is opt-in and
-  proposal-only — the deterministic engine owns every verdict,
-  acceptance and replay.
+  flow, an opt-in proposal-only interrogation chat (locked to
+  `muse-spark-1.3-contributor`), and stale-decision invalidation (a
+  recorded human decision turns `stale` when inputs, conditions, scope,
+  candidate, or repair proposals change and cannot ground acceptance
+  without explicit renewal).
 - MoonStorm integration contract (subprocess + versioned JSON, no
   library import), specified in `docs/integration/moonstorm.md` with
-  a working sample client.
+  a working sample client in `examples/moonstorm-client/`.
+- Runnable before/after example pairs for `examples/standard-acl/`,
+  `examples/object-groups/`, and `examples/ipv6-acl/`, pinned by tests.
+- Independent Z3 SMT differential oracle workflow
+  (`.github/workflows/oracle.yml`, `scripts/oracle/`) and native Go
+  fuzzing entry point (`scripts/fuzz.sh`, `.github/workflows/fuzz.yml`)
+  as development gates.
+
+### Changed
+
+- License: the project was relicensed from GPL-3.0-only to
+  **Apache-2.0** on 2026-11-04 by owner decision
+  (`docs/plan/DISPOSITION-2026-11-04-license.md`). Copies received
+  under GPL-3.0-only keep those terms.
 
 ### Replay support
 
@@ -85,11 +87,27 @@ First official release.
 
 ### Known limitations
 
-- Named extended IPv4 ACLs and IPv4 prefix-lists are the original
-  domains. (Correction, N3 sweep: standard ACLs, object-groups and
-  IPv6 ACL comparison shipped in the same code line — see
-  [Unreleased] above; the original text here called them future
-  work.)
+- Scope depth differs by domain:
+  - Named extended IPv4 ACLs support `object-group network` and
+    `object-group service` (`tcp`/`udp`/`tcp-udp`) in `cisco-acl/v0.4`;
+    protocol object-groups, `range` network members, standard ACL
+    object-groups, and IPv6 object-groups are out of scope and fail
+    closed (`PARSE_GROUP_*`).
+  - IPv6 ACL comparison (`acl6-exact/v0.1`) produces verdicts and
+    witnesses only; change classes, obligations, repair, audit,
+    object-groups, and global budget ledger accounting are not
+    implemented for IPv6 in `1.0.0`.
+  - IPv4 prefix-lists (`prefix-list-exact/v0.2`) do not support
+    obligations, repair, audit, or partial budget reporting.
+  - Route-maps and a second vendor are deferred by owner decision
+    (`docs/plan/DISPOSITION-2026-11-02-p3-9-p3-10.md`).
+- Qualification is `PARTIAL` (`docs/qualification-p3a.md`): live UI and
+  a scoped NVDA pass (5 screens plus verdict inbox) are evidenced, while
+  AI-proposed conditions were usable in 0 of 3 recorded runs,
+  physical-device qualification has not been completed, and no security
+  audit, penetration test, or long-running fuzzing campaign has been
+  completed.
 - No device connection: Plenilune reads configuration text only and
   never pushes configuration anywhere.
-- Verdict-inbox state lives in server memory and resets on restart.
+- Verdict-inbox and compare-cache state live in local server memory and
+  reset on restart.

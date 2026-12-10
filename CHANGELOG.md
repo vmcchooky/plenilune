@@ -48,8 +48,8 @@ First official release.
 - Evidence artifacts with dual digests — `content_sha256` for semantic
   identity, `sha256` for the exact sealed artifact — and replay as the
   only verification primitive (evidence schema `v2`, analysis schema `v3`).
-- A capabilities gating document (`plenilune.capabilities/v1`), a
-  75-code error taxonomy across 7 stages with explicit retryability,
+- A capabilities gating document (`plenilune.capabilities/v1`), an
+  85-code error taxonomy across 7 stages with explicit retryability,
   review bundles (`plenilune.bundle/v1`), and Ed25519 detached
   signatures binding both digests of a sealed artifact
   (`plenilune.signature/v1`).

@@ -1,6 +1,6 @@
 # Security policy
 
-Status: **active for the prepared public repository** (31 October 2026).
+Status: **active for the prepared public repository** (10 December 2026).
 Plenilune is licensed under the Apache License, Version 2.0 (Apache-2.0); see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 The curated public snapshot is described in
 [docs/public-catalog.md](docs/public-catalog.md). Remote push, deployment and

@@ -9,7 +9,7 @@ Plenilune is an independent Go project; a versioned JSON adapter (subprocess +
 JSON, with a sample client in `examples/moonstorm-client/`) is the MoonStorm
 integration boundary. No device is contacted.
 
-Status (5 November 2026): version 1.0.0. Configuration intake, a domain-neutral
+Status (10 December 2026): version 1.0.0. Configuration intake, a domain-neutral
 analysis artifact, exact ACL and IPv4 prefix-list comparison, change classes,
 in-memory ACL repair, offline replay, local review UI, Contributor provider
 adapter and receipt-binding guards are implemented and tested. Phase 3 breadth
@@ -64,7 +64,6 @@ Historical walkthrough screenshots below predate this design.
   and is not encoded.
 - Lets the reviewer probe a neighboring packet against before, after and a
   candidate repair; a probe explains one point and is never called proof.
-- Parses a documented subset of one named extended IPv4 ACL.
 - Compares two ACLs over the complete modeled packet space and emits a witness
   when behavior differs; an inconclusive or unsupported search never becomes
   `EQUIVALENT` or `HOLDS`.

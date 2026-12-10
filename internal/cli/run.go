@@ -25,7 +25,7 @@ const help = `Plenilune — semantic diff and change-intent verification for net
 Commands:
   analyze --before FILE --after FILE [--select domain:name,...]
   analyze --request FILE|-          Inventory two configuration versions, compare
-                                     supported objects (acl, prefix-list) and emit
+                                     supported objects (acl, acl6, prefix-list) and emit
                                      plenilune.analysis/v3; - reads stdin
   analyze-replay --before FILE --after FILE --evidence FILE
   analyze-replay --request FILE|-   Recompute an analysis artifact offline

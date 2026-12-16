@@ -10,6 +10,44 @@ document, not by this file.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-16
+
+Patch release adding Cisco IOS-XE `sequence <N>` IPv6 ACL parser support
+while keeping `v1.0.0` receipts replayable byte-for-byte.
+
+### Added
+
+- Versioned IPv6 ACL parser `cisco-acl6/v0.2` (`internal/ciscoacl6`):
+  accepts the Cisco IOS-XE `sequence <N>` prefix (case-insensitive,
+  strictly increasing positive `uint32`) before rules and `remark` lines,
+  including mixed unsequenced and sequenced rules (preserving the
+  `sequence_partial` warning) with fail-closed validation on malformed,
+  missing, or non-increasing sequence numbers. `cisco-acl6/v0.1` stays
+  frozen for replay; comparison semantics remain `acl6-exact/v0.1`.
+- Native Go fuzz target `FuzzParse` for `internal/ciscoacl6`, wired into
+  `scripts/fuzz.sh`.
+
+### Changed
+
+- Versioned IPv6 replay in `internal/analysis`: new analyses stamp
+  `cisco-acl6/v0.2` + `acl6-exact/v0.1`, replay dispatches to the
+  recorded `acl6_parser` version (preserving `v0.1` outcomes byte-for-byte),
+  and unknown or invalidly mixed `acl6` version pairs fail closed.
+- Repair enumeration replay (`internal/repair`): `ReplayEnumeration`
+  restamps the validated recorded tool identity on embedded candidate
+  comparisons before comparing digests, matching `analysis.Replay` and
+  `repair.Replay` so `1.0.0`-sealed enumeration artifacts replay cleanly on
+  `1.0.1`.
+- Capabilities document (`internal/capabilities/testdata/capabilities.json`)
+  updated to tool version `1.0.1` and `acl6` parser `cisco-acl6/v0.2`.
+
+### Replay support
+
+- This release replays artifacts sealed by tool versions `1.0.1`, `1.0.0`,
+  and the pre-release development line (`0.2.0-dev`, never an official
+  release). Artifacts sealed by any other tool version are rejected. See
+  the supported-versions policy in `SECURITY.md`.
+
 ## [1.0.0] — 2026-12-10
 
 First official release.

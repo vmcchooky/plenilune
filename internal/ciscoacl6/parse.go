@@ -11,8 +11,7 @@ import (
 
 var aclName = regexp.MustCompile(`^[A-Za-z0-9_.:-]{1,128}$`)
 
-// Parse accepts one document holding exactly one named IPv6 ACL.
-func Parse(input []byte) (ACL, error) {
+func parse(input []byte, allowSequenceKeyword bool) (ACL, error) {
 	var zero ACL
 	if len(input) > MaxInputBytes {
 		return zero, fail("INPUT_TOO_LARGE", 0, "ACL exceeds byte limit")
@@ -87,6 +86,20 @@ func Parse(input []byte) (ACL, error) {
 			}
 			lastSeq, haveSeq, seq = v, true, &v
 			f = f[1:]
+		} else if allowSequenceKeyword && len(f) > 0 && strings.EqualFold(f[0], "sequence") {
+			if len(f) < 2 || !decimal(f[1]) {
+				return zero, fail("PARSE_SEQUENCE_ORDER", n, "invalid sequence")
+			}
+			value, err := strconv.ParseUint(f[1], 10, 32)
+			if err != nil || value == 0 {
+				return zero, fail("PARSE_SEQUENCE_ORDER", n, "invalid sequence")
+			}
+			v := uint32(value)
+			if haveSeq && v <= lastSeq {
+				return zero, fail("PARSE_SEQUENCE_ORDER", n, "sequence numbers must increase")
+			}
+			lastSeq, haveSeq, seq = v, true, &v
+			f = f[2:]
 		}
 		if len(f) == 0 {
 			return zero, fail("PARSE_INVALID_TOKEN", n, "rule is missing")

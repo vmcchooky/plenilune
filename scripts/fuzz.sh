@@ -23,6 +23,7 @@ seconds=${2:-}
 targets="
 plenilune/internal/ciscoacl:FuzzParse
 plenilune/internal/ciscoacl:FuzzACLJSONRoundTrip
+plenilune/internal/ciscoacl6:FuzzParse
 plenilune/internal/prefixlist:FuzzParsePrefixList
 plenilune/internal/prefixlist:FuzzPrefixListRoundTrip
 plenilune/internal/jsonio:FuzzDecode
@@ -34,7 +35,7 @@ plenilune/internal/verify:FuzzCompareSmallPairs
 
 case "$mode" in
 seeds)
-	go test ./internal/ciscoacl/ ./internal/prefixlist/ ./internal/jsonio/ \
+	go test ./internal/ciscoacl/ ./internal/ciscoacl6/ ./internal/prefixlist/ ./internal/jsonio/ \
 		./internal/packetset/ ./internal/intent/ ./internal/verify/ \
 		-run 'Fuzz' -count=1
 	;;

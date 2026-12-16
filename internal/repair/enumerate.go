@@ -815,6 +815,36 @@ func ReplayEnumeration(ctx context.Context, before, after []byte, policy *Policy
 	if err != nil {
 		return workflow.ReplayResult{}, err
 	}
+	// As in analysis and repair replay: each embedded comparison's tool
+	// identity is release provenance covered by the envelope digest, which
+	// a later release cannot reproduce. Stamp the already-validated
+	// recorded tool onto fresh before comparing digests.
+	if len(fresh.Candidates) == len(e.Candidates) {
+		resealedAny := false
+		for i := range fresh.Candidates {
+			fc, oc := fresh.Candidates[i].Result.Comparison, e.Candidates[i].Result.Comparison
+			if fc != nil && oc != nil && fc.Schema == oc.Schema && fc.Tool != oc.Tool {
+				fc.Tool = oc.Tool
+				resealed, err := evidence.SealComparisonAs(*fc, fc.Schema)
+				if err != nil {
+					return workflow.ReplayResult{}, err
+				}
+				fresh.Candidates[i].Result.Comparison = &resealed
+				res, err := seal(fresh.Candidates[i].Result)
+				if err != nil {
+					return workflow.ReplayResult{}, err
+				}
+				fresh.Candidates[i].Result = res
+				resealedAny = true
+			}
+		}
+		if resealedAny {
+			fresh, err = sealEnumeration(fresh)
+			if err != nil {
+				return workflow.ReplayResult{}, err
+			}
+		}
+	}
 	if fresh.SHA256 == e.SHA256 {
 		return workflow.ReplayResult{Status: "ENUMERATION_REPLAYED", SHA256: e.SHA256}, nil
 	}

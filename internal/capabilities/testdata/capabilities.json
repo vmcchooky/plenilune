@@ -2,7 +2,7 @@
   "schema": "plenilune.capabilities/v1",
   "tool": {
     "name": "plenilune",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "commit": "snapshot-commit"
   },
   "schemas": [
@@ -117,7 +117,7 @@
     {
       "id": "acl6",
       "description": "Cisco IOS named IPv6 ACL (comparison and witnesses)",
-      "parser_version": "cisco-acl6/v0.1",
+      "parser_version": "cisco-acl6/v0.2",
       "engine_version": "acl6-exact/v0.1"
     }
   ],

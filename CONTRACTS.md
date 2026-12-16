@@ -457,7 +457,7 @@ obligation + status; không có conditions thì ghi `none evaluated`, không ng�
 ở stderr, không phải JSON.
 Obligations độc lập: diff DIFFERENT nhưng mọi obligation HOLDS vẫn exit 1.
 Tool commit trong evidence là placeholder `unversioned` để replay và kiểm build identity ổn định; không claim immutable source provenance. Binary build từ Git checkout được Go đóng dấu `vcs.revision`/`vcs.modified` (mặc định `-buildvcs=auto`); `plenilune version` in ra commit/modified. Đó là provenance của binary, không phải của receipt.
-Tool version là nhãn phát hành (release label), không phải trục ngữ nghĩa — ngữ nghĩa được ghim bởi schema/parser/engine versions. Từ release 1.0.0 (P3-1), validation và replay chấp nhận artifact được seal bởi đúng tập phiên bản khai báo tại `evidence.SupportedToolVersion` — phiên bản hiện hành cộng dòng tiền phát hành `0.2.0-dev` (chưa từng là release chính thức nhưng artifact của nó tồn tại dưới dạng fixture đóng băng và receipt thời snapshot công khai); mọi phiên bản khác bị từ chối. Vì envelope digest phủ cả tool identity, replay tính lại artifact trong đúng hình dạng đã ghi — schema, component versions và cả tool identity của receipt — trước khi so digest (analysis replay và repair replay đều theo mẫu này); nhờ vậy receipt seal trước một lần tăng release version vẫn replay được ở build mới, và việc mở rộng hay thu hẹp tập hỗ trợ là quyết định phát hành phải ghi ở CHANGELOG và SECURITY.md.
+Tool version là nhãn phát hành (release label), không phải trục ngữ nghĩa — ngữ nghĩa được ghim bởi schema/parser/engine versions. Từ release 1.0.0 (P3-1), validation và replay chấp nhận artifact được seal bởi đúng tập phiên bản khai báo tại `evidence.SupportedToolVersion` — hiện tại gồm `1.0.1`, `1.0.0` và dòng tiền phát hành `0.2.0-dev` (chưa từng là release chính thức nhưng artifact của nó tồn tại dưới dạng fixture đóng băng và receipt thời snapshot công khai); mọi phiên bản khác bị từ chối. Vì envelope digest phủ cả tool identity, replay tính lại artifact trong đúng hình dạng đã ghi — schema, component versions và cả tool identity của receipt — trước khi so digest (analysis replay, repair replay và repair enumeration replay đều theo mẫu này); nhờ vậy receipt seal trước một lần tăng release version vẫn replay được ở build mới, và việc mở rộng hay thu hẹp tập hỗ trợ là quyết định phát hành phải ghi ở CHANGELOG và SECURITY.md.
 Một witness gồm packet và decision/source refs cho mỗi phía cần kiểm chứng;
 obligation must_permit/deny chỉ cần after, must_remain cần cả before và after.
 Digest = SHA-256 compact JSON toàn Comparison trừ trường sha256 (omitempty).
@@ -860,6 +860,20 @@ region matching and never upgrades the original verdict or authenticates produce
   2 TIMING_SENSITIVE/error.
 - `--request -` reads decrypted in-memory text over stdin so an integrating caller
   need not write it to disk. Plenilune performs no auth/identity/artifact fetch.
+
+### IPv6 ACL domain (`acl6`)
+
+Named IPv6 ACLs are identified in analysis `versions` by parser
+`cisco-acl6/v0.2` and engine `acl6-exact/v0.1` (see
+[docs/semantics/ipv6-acl-v01.md](docs/semantics/ipv6-acl-v01.md)).
+`cisco-acl6/v0.2` extends `v0.1` with the Cisco IOS-XE `sequence <N>` prefix
+for rules and remarks (strictly increasing positive `uint32`, fail-closed on
+malformed/non-increasing sequences, preserving `sequence_partial` when mixed
+with unsequenced lines). New analysis always uses `cisco-acl6/v0.2` +
+`acl6-exact/v0.1`; frozen `cisco-acl6/v0.1` remains supported for replay of
+artifacts pinning that version, and pre-P3-7 artifacts with absent `acl6_*`
+versions replay with IPv6 unsupported byte-for-byte. Unknown or mixed `acl6`
+parser/engine version pairs are rejected fail-closed at replay.
 
 ### Engine versions
 

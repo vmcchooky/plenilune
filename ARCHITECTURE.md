@@ -55,7 +55,7 @@ flowchart LR
 | `internal/ai`, `internal/agent` | Provider/tool loop, budget, evidence refs | Tự tạo verdict hoặc apply thiết bị |
 | `internal/analysis` | Intake cấu hình, inventory đối tượng, dispatch domain, artifact phân tích và replay; phân loại tuần tự + engine song song theo worker pool, budget toàn cục theo ledger thứ tự canonical | Parse/semantics của miền; device/auth |
 | `internal/prefixlist` | Parse/evaluate/compare IPv4 prefix-list chính xác | Network, file I/O, route-map |
-| `internal/ciscoacl6`, `internal/packetset6`, `internal/verify6` | IPv6 ACL song song (P3-7): parse `cisco-acl6/v0.1`, cube 128-bit + chiều ICMPv6 type, so sánh exact `acl6-exact/v0.1` | Đụng vào đường IPv4 đã kiểm chứng; obligations/repair cho IPv6 |
+| `internal/ciscoacl6`, `internal/packetset6`, `internal/verify6` | IPv6 ACL song song (P3-7): parse `cisco-acl6/v0.2` (giữ `v0.1` đóng băng cho replay), cube 128-bit + chiều ICMPv6 type, so sánh exact `acl6-exact/v0.1` | Đụng vào đường IPv4 đã kiểm chứng; obligations/repair cho IPv6 |
 | `internal/capabilities` | Builder duy nhất của document `plenilune.capabilities/v1` (schemas/domains/limits/features/error codes) | Nguồn sự thật thứ hai ngoài constants của package sở hữu |
 | `internal/errtax` | Registry taxonomy lỗi typed (code/stage/retryable) dùng chung CLI/HTTP | Parse message text thay cho code/stage |
 | `internal/demohttp` | API localhost, opt-in Meta config/session | Quyết định semantics hoặc gọi device |

@@ -8,11 +8,13 @@ import (
 	"strconv"
 
 	"plenilune/internal/ciscoacl"
+	"plenilune/internal/ciscoacl6"
 	"plenilune/internal/evidence"
 	"plenilune/internal/intent"
 	"plenilune/internal/packetset"
 	"plenilune/internal/prefixlist"
 	"plenilune/internal/verify"
+	"plenilune/internal/verify6"
 )
 
 func supportedVersions(v Versions) bool {
@@ -31,7 +33,12 @@ func supportedVersions(v Versions) bool {
 	}
 	prefixCurrent := v.PrefixListParser == current.PrefixListParser && v.PrefixListEngine == current.PrefixListEngine
 	prefixLegacy := v.PrefixListParser == prefixlist.LegacyParserVersion && v.PrefixListEngine == prefixlist.LegacyEngineVersion
-	return prefixCurrent || prefixLegacy
+	if !prefixCurrent && !prefixLegacy {
+		return false
+	}
+	acl6Absent := v.ACL6Parser == "" && v.ACL6Engine == ""
+	acl6Present := currentACL && ciscoacl6.SupportedParser(v.ACL6Parser) && v.ACL6Engine == verify6.EngineVersion
+	return acl6Absent || acl6Present
 }
 
 func mismatch() error {

@@ -14,8 +14,25 @@ import (
 )
 
 // ParserVersion versions the IPv6 ACL parser independently of the IPv4
-// parser line.
-const ParserVersion = "cisco-acl6/v0.1"
+// parser line. LegacyParserVersion stays frozen for artifact replay.
+const (
+	ParserVersion       = "cisco-acl6/v0.2"
+	LegacyParserVersion = "cisco-acl6/v0.1"
+)
+
+func SupportedParser(version string) bool {
+	return version == ParserVersion || version == LegacyParserVersion
+}
+
+// Parse accepts one document holding exactly one named IPv6 ACL.
+func Parse(input []byte) (ACL, error) { return ParseVersion(input, ParserVersion) }
+
+func ParseVersion(input []byte, version string) (ACL, error) {
+	if !SupportedParser(version) {
+		return ACL{}, fail("PARSE_UNSUPPORTED", 0, "unsupported IPv6 ACL parser version")
+	}
+	return parse(input, version == ParserVersion)
+}
 
 const (
 	MaxInputBytes = 2 << 20

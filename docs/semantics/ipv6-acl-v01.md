@@ -1,4 +1,4 @@
-# IPv6 ACL semantics — parser `cisco-acl6/v0.1`, engine `acl6-exact/v0.1` (P3-7)
+# IPv6 ACL semantics — parser `cisco-acl6/v0.2` (frozen `v0.1`), engine `acl6-exact/v0.1` (P3-7)
 
 Plan 05 scopes P3-7 as an algebra-width change, not new semantics: the
 IPv6 engine is a parallel construction (`internal/packetset6`,
@@ -47,10 +47,23 @@ regions blows the shared operations budget on ACLs as small as two rules
 boxes). Region accumulations are kept near their minimal cover by exact
 cube/interval coalescing in `packetset6`.
 
-## Grammar profile (v0.1)
+## Grammar profile (`v0.1` and `v0.2`)
 
-- One `ipv6 access-list NAME` block; optional increasing sequence
-  numbers; remarks; `log` / `log-input`.
+- One `ipv6 access-list NAME` block; optional strictly increasing positive
+  `uint32` sequence numbers; remarks; `log` / `log-input`.
+- **`cisco-acl6/v0.1` (frozen for replay)**: accepts bare `<N> <rule|remark>`
+  only. It rejects the `sequence <N>` keyword form (`PARSE_UNSUPPORTED`) so
+  `v1.0.0` artifacts replay byte-for-byte.
+- **`cisco-acl6/v0.2` (current, `1.0.1+`)**: additionally accepts the Cisco
+  IOS-XE `sequence <N>` prefix (case-insensitive `sequence` followed by a
+  strictly increasing positive `uint32` sequence number) before a rule or
+  `remark <text>`. Mixing unsequenced rules with `sequence <N>` rules (as
+  emitted by IOS-XE CSR1000v) succeeds and records the existing
+  `sequence_partial` warning. Invalid or missing sequence numbers (`sequence`
+  alone, `0`, negative, `uint32` overflow, non-numeric, or non-increasing
+  even across mixed `<N>` and `sequence <N>`) fail closed with
+  `PARSE_SEQUENCE_ORDER`; `sequence <N>` without a following rule fails closed
+  with `PARSE_INVALID_TOKEN`. Engine semantics remain `acl6-exact/v0.1`.
 - Protocols: `ipv6` (all), `tcp`, `udp`, `icmp` (= ICMPv6, 58), or a
   decimal 0–255.
 - Address operands: `any`, `host <addr>`, `<addr>/<prefix-len>` (IPv6

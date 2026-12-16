@@ -65,7 +65,7 @@ trong kho vẫn xác minh được bằng đường replay của chính version 
 Engine/parser version được pin qua `domains` của document (hiện tại:
 acl — parser `cisco-acl/v0.4`, engine `acl-exact/v0.4`; prefix-list —
 parser `cisco-prefix-list/v0.2`, engine `prefix-list-exact/v0.2`;
-acl6 — parser `cisco-acl6/v0.1`, engine `acl6-exact/v0.1`) và
+acl6 — parser `cisco-acl6/v0.2`, engine `acl6-exact/v0.1`) và
 được đối chiếu với `versions` ghi trong từng artifact. Các version này
 nằm trong content projection của artifact (mục 7) nên đổi engine là
 đổi content identity — kết quả của hai engine không bao giờ trùng khóa.

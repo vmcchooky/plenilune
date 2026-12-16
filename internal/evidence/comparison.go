@@ -24,7 +24,7 @@ const ComparisonSchemaV1 = "plenilune.evidence/v1"
 // in every artifact the build seals (the CLI version command reports the
 // same value) and is a release label only: artifact semantics are pinned
 // by the schema, parser and engine versions, never by this string.
-const ToolVersion = "1.0.0"
+const ToolVersion = "1.0.1"
 
 // LegacyToolVersion is the pre-release development version stamped into
 // artifacts sealed before the first official release. It was never a
@@ -35,12 +35,16 @@ const LegacyToolVersion = "0.2.0-dev"
 
 // SupportedToolVersion reports whether an artifact sealed by the given
 // tool version is accepted by this build's validation and replay. The
-// accepted set is exactly the current release plus the pre-release
-// development line; any other version (older, newer or unknown) is
-// rejected. Widening this set is a release decision and must be recorded
-// in CHANGELOG.md and the supported-versions policy in SECURITY.md.
+// accepted set is the current 1.0.x release line (1.0.1, 1.0.0) plus the
+// pre-release development line (0.2.0-dev); any other version is rejected.
+// Widening this set is a release decision and must be recorded in
+// CHANGELOG.md and the supported-versions policy in SECURITY.md.
 func SupportedToolVersion(version string) bool {
-	return version == ToolVersion || version == LegacyToolVersion
+	switch version {
+	case ToolVersion, "1.0.0", LegacyToolVersion:
+		return true
+	}
+	return false
 }
 
 const MaxComparisonBytes = 4 << 20

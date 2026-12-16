@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"plenilune/internal/ciscoacl"
+	"plenilune/internal/evidence"
 	"plenilune/internal/verify"
 	"reflect"
 	"strings"
@@ -29,10 +30,35 @@ func TestEnumerationLegacyVersionFrozenSealAndReplay(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// Captured before enumeration version plumbing, from the original algorithm
-	// with historical v0.4 receipts explicitly restored after Verify's bump.
-	if e.SHA256 != "38075576a8892a24f46e3e5cb4ac16ae3b6e2846b0ccd47b1f7259b9dbd2c62e" {
-		t.Fatalf("frozen legacy enumeration changed: %s", e.SHA256)
+	// Captured at tool version 1.0.0 before enumeration version plumbing, from
+	// the original algorithm with historical v0.4 receipts restored. Restamp
+	// the 1.0.0 provenance to verify the frozen digest is byte-identical, then
+	// replay that 1.0.0-sealed artifact under the current build.
+	e100 := cloneEnumeration(t, e)
+	for i := range e100.Candidates {
+		if c := e100.Candidates[i].Result.Comparison; c != nil {
+			c.Tool = evidence.Tool{Version: "1.0.0", Commit: "unversioned"}
+			resealed, err := evidence.SealComparisonAs(*c, c.Schema)
+			if err != nil {
+				t.Fatal(err)
+			}
+			e100.Candidates[i].Result.Comparison = &resealed
+			res, err := seal(e100.Candidates[i].Result)
+			if err != nil {
+				t.Fatal(err)
+			}
+			e100.Candidates[i].Result = res
+		}
+	}
+	e100, err = sealEnumeration(e100)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if e100.SHA256 != "38075576a8892a24f46e3e5cb4ac16ae3b6e2846b0ccd47b1f7259b9dbd2c62e" {
+		t.Fatalf("frozen legacy enumeration changed: %s", e100.SHA256)
+	}
+	if got, err := ReplayEnumeration(context.Background(), b, a, &p, e100); err != nil || got.Status != "ENUMERATION_REPLAYED" || got.SHA256 != e100.SHA256 {
+		t.Fatalf("frozen 1.0.0 legacy replay on current build: %+v %v", got, err)
 	}
 	if e.Version != "repair-enumeration/v1" || e.RepairVersion != PartialVersion || e.ParserVersion != "" || e.Options != nil {
 		t.Fatal("legacy envelope changed")

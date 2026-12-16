@@ -1,6 +1,6 @@
 # Security policy
 
-Status: **active for the prepared public repository** (10 December 2026).
+Status: **active for the prepared public repository** (16 December 2026).
 Plenilune is licensed under the Apache License, Version 2.0 (Apache-2.0); see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 The curated public snapshot is described in
 [docs/public-catalog.md](docs/public-catalog.md). Remote push, deployment and
@@ -10,11 +10,11 @@ publication remain owner actions; the local workflow does not perform them.
 
 | Release | Supported |
 | --- | --- |
-| 1.x — the latest release (currently 1.0.0) | Yes: security fixes land on the latest 1.x release. |
+| 1.x — the latest release (currently 1.0.1) | Yes: security fixes land on the latest 1.x release. |
 | Pre-release development snapshots (tool version `0.2.0-dev`) | No: never an official release line; upgrade to a 1.x release. Older snapshots and local builds are not supported. |
 
 Artifact replay is supported for artifacts sealed by tool versions
-`1.0.0` and `0.2.0-dev` (the pre-release development line); artifacts
+`1.0.1`, `1.0.0` and `0.2.0-dev` (the pre-release development line); artifacts
 sealed by any other tool version are rejected. The schema versions a
 build supports are the ones its capabilities document
 (`plenilune.capabilities/v1`) lists — currently evidence v1–v2,
@@ -162,7 +162,7 @@ service, model, marks or outputs, and Plenilune is not endorsed by Meta.
   reported, not guessed.
 - No security audit, penetration test, long-running fuzzing campaign or full
   screen-reader qualification has been completed (`scripts/fuzz.sh` runs
-  9 native Go fuzz targets in CI/locally; a scoped NVDA pass covering 5
+  10 native Go fuzz targets in CI/locally; a scoped NVDA pass covering 5
   screens and the verdict inbox is recorded in
   [docs/qualification-p3a.md](docs/qualification-p3a.md)).
 - Qualification is PARTIAL ([docs/qualification-p3a.md](docs/qualification-p3a.md)):

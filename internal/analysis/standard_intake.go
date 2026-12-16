@@ -196,7 +196,7 @@ func upgradeIPv6ACLs(inv inventory, acl6Parser string) {
 		if len(obj.extent.Lines) > 0 {
 			headerLine = obj.extent.Lines[0][0]
 		}
-		acl, err := ciscoacl6.Parse(obj.raw)
+		acl, err := ciscoacl6.ParseVersion(obj.raw, acl6Parser)
 		if err != nil {
 			obj.err = acl6Error(err, headerLine)
 			obj.acl6 = nil
